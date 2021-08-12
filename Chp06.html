@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>6 单变量均值检验 | 《数据分析与软件应用》考试资料</title>
+<meta name="author" content="何凌锋">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.2"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/header-attrs-2.8/header-attrs.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.2.5.1/tabs.js"></script><script src="libs/bs3compat-0.2.5.1/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdn.jsdelivr.net/autocomplete.js/0/autocomplete.jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/mark.js@8.11.1/dist/mark.min.js"></script><!-- CSS --><link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">《数据分析与软件应用》考试资料</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">说明</a></li>
+<li class="book-part">第一编 数据描述与数据清洗</li>
+<li><a class="" href="Chp01.html"><span class="header-section-number">1</span> 数据清洗的基本过程</a></li>
+<li><a class="" href="Chp02.html"><span class="header-section-number">2</span> 数据清洗的操作</a></li>
+<li class="book-part">第二编 数据描述</li>
+<li><a class="" href="Chp03.html"><span class="header-section-number">3</span> 数据的分布</a></li>
+<li><a class="" href="Chp04.html"><span class="header-section-number">4</span> 统计图表</a></li>
+<li class="book-part">第三编 推断统计</li>
+<li><a class="" href="Chp05.html"><span class="header-section-number">5</span> 基本原理</a></li>
+<li><a class="active" href="Chp06.html"><span class="header-section-number">6</span> 单变量均值检验</a></li>
+<li><a class="" href="Chp07.html"><span class="header-section-number">7</span> 定类变量-定类变量</a></li>
+<li><a class="" href="Chp08.html"><span class="header-section-number">8</span> 定序变量-定序变量</a></li>
+<li><a class="" href="Chp09.html"><span class="header-section-number">9</span> 定类变量-定距变量</a></li>
+<li><a class="" href="Chp10.html"><span class="header-section-number">10</span> 定距变量-定距变量</a></li>
+<li class="book-part">附录 有关数学推导</li>
+<li><a class="" href="Chp11.html"><span class="header-section-number">A</span> 二分变量比例检验的数学原理</a></li>
+<li><a class="" href="Chp12.html"><span class="header-section-number">B</span> 配对样本均值差的检验统计量</a></li>
+<li><a class="" href="Chp13.html"><span class="header-section-number">C</span> 独立样本均值差的检验统计量</a></li>
+<li><a class="" href="Chp14.html"><span class="header-section-number">D</span> 列联表检验的\(\chi^2\)与\(V\)</a></li>
+<li><a class="" href="Chp15.html"><span class="header-section-number">E</span> 方差分析的前提假定</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="Chp06" class="section level1" number="6">
+<h1>
+<span class="header-section-number">6</span> 单变量均值检验<a class="anchor" aria-label="anchor" href="#Chp06"><i class="fas fa-link"></i></a>
+</h1>
+<p>这里介绍：(1)定量变量的均值检验，及其变种(2)类别变量的比例检验。</p>
+<div id="均值检验" class="section level2" number="6.1">
+<h2>
+<span class="header-section-number">6.1</span> 均值检验<a class="anchor" aria-label="anchor" href="#%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h2>
+<div id="均值检验基本概念" class="section level3" number="6.1.1">
+<h3>
+<span class="header-section-number">6.1.1</span> 基本概念<a class="anchor" aria-label="anchor" href="#%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8C%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><i class="fas fa-link"></i></a>
+</h3>
+<p>均值检验的原假设为</p>
+<p><span class="math display">\[H_0: \mu=\mu_0\]</span></p>
+<p>备择假设可以是</p>
+<p><span class="math display">\[H_1: \mu &lt; \mu_0 | H_1: \mu &gt; \mu_0 | H_1: \mu\mu_0\]</span></p>
+<p>其中，<span class="math inline">\(\mu_0\)</span>为给定的常数（被视为总体均值）。</p>
+<p>均值检验适用于大样本及正态总体小样本。对于大样本，检验统计量为</p>
+<p><span class="math display">\[Z_0=\frac{\overline X-\mu_0}{σ_\overline X}=\frac{\overline X-\mu_0}{σ/\sqrt n}≈\frac{\overline X-\mu_0}{S/\sqrt n}\sim N(0,1)|H_0\]</span></p>
+<p>对于正态总体小样本，由于方差往往未知，检验统计量为</p>
+<p><span class="math display">\[T_0=\frac{\overline X-\mu_0}{S\sqrt{n-1}}\sim t(n-1)|H_0\]</span></p>
+<p>根据备择假设，可以计算相应的拒绝域或<span class="math inline">\(p\)</span>值，当观测值落入拒绝域或<span class="math inline">\(p\)</span>值过小，则可以拒绝原假设。一般而言，选择<span class="math inline">\(p\)</span>值可以确定更精确的概率。</p>
+</div>
+<div id="均值检验流程" class="section level3" number="6.1.2">
+<h3>
+<span class="header-section-number">6.1.2</span> 流程<a class="anchor" aria-label="anchor" href="#%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8C%E6%B5%81%E7%A8%8B"><i class="fas fa-link"></i></a>
+</h3>
+<p>均值检验的流程为：</p>
+<ol style="list-style-type: decimal">
+<li>选择变量；</li>
+<li>建立原假设与备择假设；</li>
+<li>检查样本是否是大样本，或为正态总体小样本，若两个条件都不符合，则不适用；</li>
+<li>代入数据，计算检验统计量<span class="math inline">\(Z_0\)</span>或<span class="math inline">\(T_0\)</span>，并比较<span class="math inline">\(p\)</span>值与给定的显著性水平<span class="math inline">\(\alpha\)</span>，如果<span class="math inline">\(p&lt;\alpha\)</span>，那么可以认为检验结果在统计上显著；</li>
+<li>若检验结果显著，进行解释。</li>
+</ol>
+</div>
+<div id="均值检验Stata操作及结果解释" class="section level3" number="6.1.3">
+<h3>
+<span class="header-section-number">6.1.3</span> Stata操作及结果解释<a class="anchor" aria-label="anchor" href="#%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8CStata%E6%93%8D%E4%BD%9C%E5%8F%8A%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><i class="fas fa-link"></i></a>
+</h3>
+<p>见第九章第一节。</p>
+</div>
+</div>
+<div id="比例检验" class="section level2" number="6.2">
+<h2>
+<span class="header-section-number">6.2</span> 比例检验<a class="anchor" aria-label="anchor" href="#%E6%AF%94%E4%BE%8B%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h2>
+<p>比例检验是均值检验的变种。比例检验适用的对象是01变量。若变量为二分变量，则将之转化为01变量；若变量为多分类变量，则将关心的值设置为1，其他值设置为0。比例检验使用<code>prtest</code>命令。</p>
+
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="Chp05.html"><span class="header-section-number">5</span> 基本原理</a></div>
+<div class="next"><a href="Chp07.html"><span class="header-section-number">7</span> 定类变量-定类变量</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#Chp06"><span class="header-section-number">6</span> 单变量均值检验</a></li>
+<li>
+<a class="nav-link" href="#%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8C"><span class="header-section-number">6.1</span> 均值检验</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8C%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="header-section-number">6.1.1</span> 基本概念</a></li>
+<li><a class="nav-link" href="#%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8C%E6%B5%81%E7%A8%8B"><span class="header-section-number">6.1.2</span> 流程</a></li>
+<li><a class="nav-link" href="#%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8CStata%E6%93%8D%E4%BD%9C%E5%8F%8A%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><span class="header-section-number">6.1.3</span> Stata操作及结果解释</a></li>
+</ul>
+</li>
+<li><a class="nav-link" href="#%E6%AF%94%E4%BE%8B%E6%A3%80%E9%AA%8C"><span class="header-section-number">6.2</span> 比例检验</a></li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication/blob/master/06-%E5%8D%95%E5%8F%98%E9%87%8F%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8C.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication/edit/master/06-%E5%8D%95%E5%8F%98%E9%87%8F%E5%9D%87%E5%80%BC%E6%A3%80%E9%AA%8C.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>《数据分析与软件应用》考试资料</strong>" was written by 何凌锋. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+</html>

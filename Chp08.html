@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>8 定序变量-定序变量 | 《数据分析与软件应用》考试资料</title>
+<meta name="author" content="何凌锋">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.2"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/header-attrs-2.8/header-attrs.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.2.5.1/tabs.js"></script><script src="libs/bs3compat-0.2.5.1/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdn.jsdelivr.net/autocomplete.js/0/autocomplete.jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/mark.js@8.11.1/dist/mark.min.js"></script><!-- CSS --><link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">《数据分析与软件应用》考试资料</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">说明</a></li>
+<li class="book-part">第一编 数据描述与数据清洗</li>
+<li><a class="" href="Chp01.html"><span class="header-section-number">1</span> 数据清洗的基本过程</a></li>
+<li><a class="" href="Chp02.html"><span class="header-section-number">2</span> 数据清洗的操作</a></li>
+<li class="book-part">第二编 数据描述</li>
+<li><a class="" href="Chp03.html"><span class="header-section-number">3</span> 数据的分布</a></li>
+<li><a class="" href="Chp04.html"><span class="header-section-number">4</span> 统计图表</a></li>
+<li class="book-part">第三编 推断统计</li>
+<li><a class="" href="Chp05.html"><span class="header-section-number">5</span> 基本原理</a></li>
+<li><a class="" href="Chp06.html"><span class="header-section-number">6</span> 单变量均值检验</a></li>
+<li><a class="" href="Chp07.html"><span class="header-section-number">7</span> 定类变量-定类变量</a></li>
+<li><a class="active" href="Chp08.html"><span class="header-section-number">8</span> 定序变量-定序变量</a></li>
+<li><a class="" href="Chp09.html"><span class="header-section-number">9</span> 定类变量-定距变量</a></li>
+<li><a class="" href="Chp10.html"><span class="header-section-number">10</span> 定距变量-定距变量</a></li>
+<li class="book-part">附录 有关数学推导</li>
+<li><a class="" href="Chp11.html"><span class="header-section-number">A</span> 二分变量比例检验的数学原理</a></li>
+<li><a class="" href="Chp12.html"><span class="header-section-number">B</span> 配对样本均值差的检验统计量</a></li>
+<li><a class="" href="Chp13.html"><span class="header-section-number">C</span> 独立样本均值差的检验统计量</a></li>
+<li><a class="" href="Chp14.html"><span class="header-section-number">D</span> 列联表检验的\(\chi^2\)与\(V\)</a></li>
+<li><a class="" href="Chp15.html"><span class="header-section-number">E</span> 方差分析的前提假定</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="Chp08" class="section level1" number="8">
+<h1>
+<span class="header-section-number">8</span> 定序变量-定序变量<a class="anchor" aria-label="anchor" href="#Chp08"><i class="fas fa-link"></i></a>
+</h1>
+<p>定序变量与定序变量之间的相关程度，可以用：(1)<span class="math inline">\(\rho\)</span>系数（即斯皮尔曼等级相关系数），(2) <span class="math inline">\(\gamma\)</span>系数/<span class="math inline">\(\tau-b\)</span>系数测量。</p>
+<div id="rho系数及其检验" class="section level2" number="8.1">
+<h2>
+<span class="header-section-number">8.1</span> <span class="math inline">\(\rho\)</span>系数及其检验<a class="anchor" aria-label="anchor" href="#rho%E7%B3%BB%E6%95%B0%E5%8F%8A%E5%85%B6%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h2>
+<div id="斯皮尔曼系数基本概念" class="section level3" number="8.1.1">
+<h3>
+<span class="header-section-number">8.1.1</span> 基本概念<a class="anchor" aria-label="anchor" href="#%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%B3%BB%E6%95%B0%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><i class="fas fa-link"></i></a>
+</h3>
+<p><span class="math inline">\(\rho\)</span>系数及其检验统计量的公式不要求掌握。只需知道，检验的原假设为<span class="math inline">\(H_0: \rho=0\)</span>。记其检验统计量为<span class="math inline">\(T_\rho\)</span>。</p>
+</div>
+<div id="斯皮尔曼系数流程" class="section level3" number="8.1.2">
+<h3>
+<span class="header-section-number">8.1.2</span> 流程<a class="anchor" aria-label="anchor" href="#%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%B3%BB%E6%95%B0%E6%B5%81%E7%A8%8B"><i class="fas fa-link"></i></a>
+</h3>
+<p><span class="math inline">\(\rho\)</span>系数及其检验的流程为：</p>
+<ol style="list-style-type: decimal">
+<li>选择变量；</li>
+<li>建立原假设与备择假设；</li>
+<li>代入数据，计算<span class="math inline">\(\rho\)</span>系数即检验统计量<span class="math inline">\(T_\rho\)</span>，并比较统计量<span class="math inline">\(Pr\{T_\rho&gt;|t|\}\)</span>与给定的显著性水平<span class="math inline">\(\alpha\)</span>，如果<span class="math inline">\(Pr\{T_\rho&gt;|t|\}&lt;\alpha\)</span>，那么可以认为检验结果在统计上显著，此时的<span class="math inline">\(\rho\)</span>系数有统计意义（反之则无）；</li>
+<li>若检验结果显著，进行解释。</li>
+</ol>
+</div>
+<div id="斯皮尔曼系数Stata操作" class="section level3" number="8.1.3">
+<h3>
+<span class="header-section-number">8.1.3</span> Stata操作<a class="anchor" aria-label="anchor" href="#%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%B3%BB%E6%95%B0Stata%E6%93%8D%E4%BD%9C"><i class="fas fa-link"></i></a>
+</h3>
+<p>用Stata作<span class="math inline">\(\rho\)</span>系数及其检验，需要进行的工作有：1.数据清理；2.<span class="math inline">\(\rho\)</span>系数及其检验，结果分析。</p>
+<p>数据清洗。我们知道，该检验的两个变量为定序变量。以类别变量的标准清洗之即可。详细操作见第一编。</p>
+<p>斯皮尔曼检验，可以用<code>spearman</code>命令。操作如下：</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb8-1"><a href="Chp08.html#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="kw">spearman</span> var1 var2</span></code></pre></div>
+</div>
+<div id="斯皮尔曼系数Stata输出结果解释" class="section level3" number="8.1.4">
+<h3>
+<span class="header-section-number">8.1.4</span> Stata输出结果解释<a class="anchor" aria-label="anchor" href="#%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%B3%BB%E6%95%B0Stata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><i class="fas fa-link"></i></a>
+</h3>
+<p>检验结果对应的统计量如下：</p>
+<div class="inline-figure"><img src="images/8-1.png" width="60%" style="display: block; margin: auto;"></div>
+<p>第一行报告了样本容量。第二行报告了<span class="math inline">\(\rho\)</span>的大小，仅当第四行的检验结果为统计显著时，该系数的大小有统计意义。第三行是原假设的陈述（即二变量独立）。第四行报告了<span class="math inline">\(t\)</span>检验的结果，当<span class="math inline">\(p\)</span>值小于0.05（或其他给定的显著性水平<span class="math inline">\(\alpha\)</span>）时，可以拒绝原假设，进而根据<span class="math inline">\(\rho\)</span>的大小判断。</p>
+</div>
+</div>
+<div id="gamma系数tau-b系数及其检验" class="section level2" number="8.2">
+<h2>
+<span class="header-section-number">8.2</span> <span class="math inline">\(\gamma\)</span>系数/<span class="math inline">\(\tau-b\)</span>系数及其检验<a class="anchor" aria-label="anchor" href="#gamma%E7%B3%BB%E6%95%B0tau-b%E7%B3%BB%E6%95%B0%E5%8F%8A%E5%85%B6%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h2>
+<div id="伽马系数基本概念" class="section level3" number="8.2.1">
+<h3>
+<span class="header-section-number">8.2.1</span> 基本概念<a class="anchor" aria-label="anchor" href="#%E4%BC%BD%E9%A9%AC%E7%B3%BB%E6%95%B0%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><i class="fas fa-link"></i></a>
+</h3>
+<p><span class="math inline">\(\gamma\)</span>系数及<span class="math inline">\(\tau-b\)</span>系数的公式不要求掌握。只需知道：(1)检验的原假设为<span class="math inline">\(H_0: \gamma=0\)</span>或是<span class="math inline">\(H_0: \tau-b=0\)</span>；(2)在大样本下，两个系数均近似于服从均值为0的正态分布；(3)通过计算出的系数大小，及其渐近标准误ASE（即对系数的标准差的逼近），可对两个系数做Z检验，即构造检验统计量</p>
+<p><span class="math display">\[Z_\gamma=\frac{\hat\gamma}{ASE_\gamma}\sim N(0,1),\ Z_\tau=\frac{\hat\tau }{ASE_\tau}\sim N(0,1)\]</span></p>
+<p>当<span class="math inline">\(Pr\{Z&gt;Z_0\}&lt;0.05\)</span>或<span class="math inline">\(Pr\{Z&lt;Z_0\}&lt;0.05\)</span>时，可以拒绝原假设。该过程等价于：如果<span class="math inline">\(0\in[-\infty,r-1.645*ASE]\cup [ r+1.645ASE,+\infty]\)</span>，则可以拒绝原假设。</p>
+</div>
+<div id="伽马系数流程" class="section level3" number="8.2.2">
+<h3>
+<span class="header-section-number">8.2.2</span> 流程<a class="anchor" aria-label="anchor" href="#%E4%BC%BD%E9%A9%AC%E7%B3%BB%E6%95%B0%E6%B5%81%E7%A8%8B"><i class="fas fa-link"></i></a>
+</h3>
+<p><span class="math inline">\(\gamma\)</span>系数/<span class="math inline">\(\tau-b\)</span>系数及其检验的流程为：</p>
+<ol style="list-style-type: decimal">
+<li>选择变量；</li>
+<li>建立原假设与备择假设；</li>
+<li>代入数据，计算<span class="math inline">\(\gamma\)</span>系数/<span class="math inline">\(\tau-b\)</span>系数；</li>
+<li>利用<span class="math inline">\(ASE\)</span>和<span class="math inline">\(\gamma\)</span>系数/<span class="math inline">\(\tau-b\)</span>系数构造统计量<span class="math inline">\(Z\)</span>，并比较统计量<span class="math inline">\(Pr\{Z&gt;Z_0\}\)</span>或<span class="math inline">\(Pr\{Z&lt;Z_0\}\)</span>与给定的显著性水平<span class="math inline">\(\alpha\)</span>，如果<span class="math inline">\(Pr\{Z&gt;Z_0\}&lt;\alpha\)</span>或<span class="math inline">\(Pr\{Z&lt;Z_0\}&lt;\alpha\)</span>，那么可以认为检验结果在统计上显著，此时的<span class="math inline">\(\gamma\)</span>系数/<span class="math inline">\(\tau-b\)</span>系数有统计意义（反之则无）；</li>
+<li>若检验结果显著，进行解释。</li>
+</ol>
+</div>
+<div id="伽马系数Stata操作" class="section level3" number="8.2.3">
+<h3>
+<span class="header-section-number">8.2.3</span> Stata操作<a class="anchor" aria-label="anchor" href="#%E4%BC%BD%E9%A9%AC%E7%B3%BB%E6%95%B0Stata%E6%93%8D%E4%BD%9C"><i class="fas fa-link"></i></a>
+</h3>
+<p>用Stata计算<span class="math inline">\(\gamma\)</span>系数及<span class="math inline">\(\tau-b\)</span>系数，需要进行的工作有：1.数据清理；2.计算系数；3.手动检验。</p>
+<p>数据清洗。我们知道，两个变量为定序变量。以类别变量的标准清洗之即可。详细操作见第一编。</p>
+<p>计算系数，需要<code>tab</code>命令后接<code>gamma</code>和<code>taub</code>选项。操作如下：</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb9-1"><a href="Chp08.html#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="kw">tab</span> var1 var2, <span class="kw">gamma</span> taub</span></code></pre></div>
+<p>手动检验，需要<code>display</code>命令后接算式（假设检测出的系数大小为0.2，<code>ASE</code>为0.02；标红部分为需要根据上一步结果替换的部分）。操作如下：</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb10-1"><a href="Chp08.html#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="kw">di</span> <span class="st">"["</span> 0.2-0.02*1.645 <span class="st">", "</span> 0.2+0.02*1.645 <span class="st">"]"</span></span></code></pre></div>
+</div>
+<div id="伽马系数Stata输出结果解释" class="section level3" number="8.2.4">
+<h3>
+<span class="header-section-number">8.2.4</span> Stata输出结果解释<a class="anchor" aria-label="anchor" href="#%E4%BC%BD%E9%A9%AC%E7%B3%BB%E6%95%B0Stata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><i class="fas fa-link"></i></a>
+</h3>
+<p><code>tab</code>输出结果对应的统计量如下：</p>
+<div class="inline-figure"><img src="images/8-2.png" width="60%" style="display: block; margin: auto;"></div>
+<p>最后两行报告了系数及其渐近标准误。</p>
+
+</div>
+</div>
+</div>
+  <div class="chapter-nav">
+<div class="prev"><a href="Chp07.html"><span class="header-section-number">7</span> 定类变量-定类变量</a></div>
+<div class="next"><a href="Chp09.html"><span class="header-section-number">9</span> 定类变量-定距变量</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#Chp08"><span class="header-section-number">8</span> 定序变量-定序变量</a></li>
+<li>
+<a class="nav-link" href="#rho%E7%B3%BB%E6%95%B0%E5%8F%8A%E5%85%B6%E6%A3%80%E9%AA%8C"><span class="header-section-number">8.1</span> \(\rho\)系数及其检验</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%B3%BB%E6%95%B0%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="header-section-number">8.1.1</span> 基本概念</a></li>
+<li><a class="nav-link" href="#%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%B3%BB%E6%95%B0%E6%B5%81%E7%A8%8B"><span class="header-section-number">8.1.2</span> 流程</a></li>
+<li><a class="nav-link" href="#%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%B3%BB%E6%95%B0Stata%E6%93%8D%E4%BD%9C"><span class="header-section-number">8.1.3</span> Stata操作</a></li>
+<li><a class="nav-link" href="#%E6%96%AF%E7%9A%AE%E5%B0%94%E6%9B%BC%E7%B3%BB%E6%95%B0Stata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><span class="header-section-number">8.1.4</span> Stata输出结果解释</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#gamma%E7%B3%BB%E6%95%B0tau-b%E7%B3%BB%E6%95%B0%E5%8F%8A%E5%85%B6%E6%A3%80%E9%AA%8C"><span class="header-section-number">8.2</span> \(\gamma\)系数/\(\tau-b\)系数及其检验</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#%E4%BC%BD%E9%A9%AC%E7%B3%BB%E6%95%B0%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="header-section-number">8.2.1</span> 基本概念</a></li>
+<li><a class="nav-link" href="#%E4%BC%BD%E9%A9%AC%E7%B3%BB%E6%95%B0%E6%B5%81%E7%A8%8B"><span class="header-section-number">8.2.2</span> 流程</a></li>
+<li><a class="nav-link" href="#%E4%BC%BD%E9%A9%AC%E7%B3%BB%E6%95%B0Stata%E6%93%8D%E4%BD%9C"><span class="header-section-number">8.2.3</span> Stata操作</a></li>
+<li><a class="nav-link" href="#%E4%BC%BD%E9%A9%AC%E7%B3%BB%E6%95%B0Stata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><span class="header-section-number">8.2.4</span> Stata输出结果解释</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication/blob/master/08-%E5%AE%9A%E5%BA%8F%E5%8F%98%E9%87%8F-%E5%AE%9A%E5%BA%8F%E5%8F%98%E9%87%8F.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication/edit/master/08-%E5%AE%9A%E5%BA%8F%E5%8F%98%E9%87%8F-%E5%AE%9A%E5%BA%8F%E5%8F%98%E9%87%8F.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>《数据分析与软件应用》考试资料</strong>" was written by 何凌锋. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+</html>

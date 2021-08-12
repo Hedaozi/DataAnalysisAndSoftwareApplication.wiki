@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>9 定类变量-定距变量 | 《数据分析与软件应用》考试资料</title>
+<meta name="author" content="何凌锋">
+<!-- JS --><script src="https://cdnjs.cloudflare.com/ajax/libs/clipboard.js/2.0.6/clipboard.min.js" integrity="sha256-inc5kl9MA1hkeYUt+EC3BhlIgyp/2jDIyBLS6k3UxPI=" crossorigin="anonymous"></script><script src="https://cdn.jsdelivr.net/npm/fuse.js@6.4.2"></script><script src="https://kit.fontawesome.com/6ecbd6c532.js" crossorigin="anonymous"></script><script src="libs/header-attrs-2.8/header-attrs.js"></script><script src="libs/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<link href="libs/bootstrap-4.6.0/bootstrap.min.css" rel="stylesheet">
+<script src="libs/bootstrap-4.6.0/bootstrap.bundle.min.js"></script><script src="libs/bs3compat-0.2.5.1/tabs.js"></script><script src="libs/bs3compat-0.2.5.1/bs3compat.js"></script><link href="libs/bs4_book-1.0.0/bs4_book.css" rel="stylesheet">
+<script src="libs/bs4_book-1.0.0/bs4_book.js"></script><script src="https://cdn.jsdelivr.net/autocomplete.js/0/autocomplete.jquery.min.js"></script><script src="https://cdn.jsdelivr.net/npm/mark.js@8.11.1/dist/mark.min.js"></script><!-- CSS --><link rel="stylesheet" href="style.css">
+</head>
+<body data-spy="scroll" data-target="#toc">
+
+<div class="container-fluid">
+<div class="row">
+  <header class="col-sm-12 col-lg-3 sidebar sidebar-book"><a class="sr-only sr-only-focusable" href="#content">Skip to main content</a>
+
+    <div class="d-flex align-items-start justify-content-between">
+      <h1>
+        <a href="index.html" title="">《数据分析与软件应用》考试资料</a>
+      </h1>
+      <button class="btn btn-outline-primary d-lg-none ml-2 mt-1" type="button" data-toggle="collapse" data-target="#main-nav" aria-expanded="true" aria-controls="main-nav"><i class="fas fa-bars"></i><span class="sr-only">Show table of contents</span></button>
+    </div>
+
+    <div id="main-nav" class="collapse-lg">
+      <form role="search">
+        <input id="search" class="form-control" type="search" placeholder="Search" aria-label="Search">
+</form>
+
+      <nav aria-label="Table of contents"><h2>Table of contents</h2>
+        <ul class="book-toc list-unstyled">
+<li><a class="" href="index.html">说明</a></li>
+<li class="book-part">第一编 数据描述与数据清洗</li>
+<li><a class="" href="Chp01.html"><span class="header-section-number">1</span> 数据清洗的基本过程</a></li>
+<li><a class="" href="Chp02.html"><span class="header-section-number">2</span> 数据清洗的操作</a></li>
+<li class="book-part">第二编 数据描述</li>
+<li><a class="" href="Chp03.html"><span class="header-section-number">3</span> 数据的分布</a></li>
+<li><a class="" href="Chp04.html"><span class="header-section-number">4</span> 统计图表</a></li>
+<li class="book-part">第三编 推断统计</li>
+<li><a class="" href="Chp05.html"><span class="header-section-number">5</span> 基本原理</a></li>
+<li><a class="" href="Chp06.html"><span class="header-section-number">6</span> 单变量均值检验</a></li>
+<li><a class="" href="Chp07.html"><span class="header-section-number">7</span> 定类变量-定类变量</a></li>
+<li><a class="" href="Chp08.html"><span class="header-section-number">8</span> 定序变量-定序变量</a></li>
+<li><a class="active" href="Chp09.html"><span class="header-section-number">9</span> 定类变量-定距变量</a></li>
+<li><a class="" href="Chp10.html"><span class="header-section-number">10</span> 定距变量-定距变量</a></li>
+<li class="book-part">附录 有关数学推导</li>
+<li><a class="" href="Chp11.html"><span class="header-section-number">A</span> 二分变量比例检验的数学原理</a></li>
+<li><a class="" href="Chp12.html"><span class="header-section-number">B</span> 配对样本均值差的检验统计量</a></li>
+<li><a class="" href="Chp13.html"><span class="header-section-number">C</span> 独立样本均值差的检验统计量</a></li>
+<li><a class="" href="Chp14.html"><span class="header-section-number">D</span> 列联表检验的\(\chi^2\)与\(V\)</a></li>
+<li><a class="" href="Chp15.html"><span class="header-section-number">E</span> 方差分析的前提假定</a></li>
+</ul>
+
+        <div class="book-extra">
+          <p><a id="book-repo" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication">View book source <i class="fab fa-github"></i></a></p>
+        </div>
+      </nav>
+</div>
+  </header><main class="col-sm-12 col-md-9 col-lg-7" id="content"><div id="Chp09" class="section level1" number="9">
+<h1>
+<span class="header-section-number">9</span> 定类变量-定距变量<a class="anchor" aria-label="anchor" href="#Chp09"><i class="fas fa-link"></i></a>
+</h1>
+<p>定类变量-定距变量之间的相关程度可以用(1)二总体均值差检验（当定类变量为二分变量时），(2)方差分析。</p>
+<div id="二总体均值差检验" class="section level2" number="9.1">
+<h2>
+<span class="header-section-number">9.1</span> 二总体均值差检验<a class="anchor" aria-label="anchor" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h2>
+<div id="二总体均值差检验基本概念" class="section level3" number="9.1.1">
+<h3>
+<span class="header-section-number">9.1.1</span> 基本概念<a class="anchor" aria-label="anchor" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8C%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><i class="fas fa-link"></i></a>
+</h3>
+<p>严格而言，二总体均值差检验仅仅指两个独立样本的均值差检验。配对样本实际上是单总体，总体即为配对差。不过这里我们还是同时给出二者的介绍。</p>
+<div id="基本概念配对样本检验" class="section level4" number="9.1.1.1">
+<h4>
+<span class="header-section-number">9.1.1.1</span> 配对样本检验<a class="anchor" aria-label="anchor" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E9%85%8D%E5%AF%B9%E6%A0%B7%E6%9C%AC%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h4>
+<p>假定总体<span class="math inline">\(X\)</span>为前测，总体<span class="math inline">\(Y\)</span>为后测，且<span class="math inline">\(X\)</span>与<span class="math inline">\(Y\)</span>中的个体一一对应。定义总体<span class="math inline">\(D\)</span>为个体的后测与前侧的差。</p>
+<p>建立原假设与备择假设</p>
+<p><span class="math display">\[H_0: \mu_D=0 \leftrightarrow H_1: \mu_D≠0\]</span></p>
+<p>对于任意大样本，由中心极限定律，可以构造检验统计量</p>
+<p><span class="math display">\[T=\frac{\overline D}{S_D⁄\sqrt n}\sim t(n-1)\]</span>
+代入样本可计算出<span class="math inline">\(T_0\)</span>。</p>
+<p>对于小样本，当且仅当总体服从正态分布时有如上检验统计量。</p>
+</div>
+<div id="基本概念独立样本检验" class="section level4" number="9.1.1.2">
+<h4>
+<span class="header-section-number">9.1.1.2</span> 独立样本检验<a class="anchor" aria-label="anchor" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E7%8B%AC%E7%AB%8B%E6%A0%B7%E6%9C%AC%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h4>
+<p>假定总体<span class="math inline">\(X\)</span>与总体<span class="math inline">\(Y\)</span>独立，今欲检测二者的均值是否有差异。</p>
+<p>建立原假设与备择假设</p>
+<p><span class="math display">\[H_0: \mu_X=\mu_Y \leftrightarrow H_1: \mu_X≠\mu_Y\]</span></p>
+<p>对任意大样本，根据中心极限定律，有：</p>
+<p>当二总体满足方差齐性时，检验统计量</p>
+<p><span class="math display">\[T=\frac{\overline X-\overline Y }{\sqrt{(\frac{1}{n_X}+\frac{1}{n_Y})\times \frac{(n_X-1) S_X^2+(n_Y-1) S_Y^2)}{n_X+n_Y-2}}}\sim t(n_X+n_Y-2)\]</span></p>
+<p>当二总体不满足方差齐性时，检验量较为复杂，这里略去。</p>
+<p>对小样本，当且仅当总体服从正态分布时有如上检验统计量。</p>
+</div>
+</div>
+<div id="二总体均值差检验流程" class="section level3" number="9.1.2">
+<h3>
+<span class="header-section-number">9.1.2</span> 流程<a class="anchor" aria-label="anchor" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8C%E6%B5%81%E7%A8%8B"><i class="fas fa-link"></i></a>
+</h3>
+<p>配对样本检验的流程为：</p>
+<ol style="list-style-type: decimal">
+<li>选择变量；</li>
+<li>建立原假设与备择假设；</li>
+<li>是否是大样本，若不是，是否为正态总体，若仍不是，考虑其他检验方法；</li>
+<li>若是大样本，或为正态总体小样本，代入数据计算检验统计量<span class="math inline">\(T_0\)</span>，并比较统计量<span class="math inline">\(Pr\{T&gt;T_0\}\)</span>或<span class="math inline">\(Pr\{T&lt;T_0\}\)</span>与给定的显著性水平<span class="math inline">\(\alpha\)</span>，如果<span class="math inline">\(Pr\{T&gt;T_0\}&lt;\alpha\)</span>或<span class="math inline">\(Pr\{T&lt;T_0\}&lt;\alpha\)</span>，那么可以认为检验结果在统计上显著；</li>
+<li>若检验结果显著，进行解释。</li>
+</ol>
+<p>独立样本检验的流程为：
+1. 选择变量；
+2. 建立原假设与备择假设；
+3. 是否是大样本，若不是，是否为正态总体，若仍不是，考虑其他检验方法；
+4. 若是大样本，或为正态总体小样本，根据方差齐性与否计算相应的检验统计量<span class="math inline">\(T_0\)</span>，并比较统计量<span class="math inline">\(Pr\{T&gt;T_0\}\)</span>或<span class="math inline">\(Pr\{T&lt;T_0\}\)</span>与给定的显著性水平<span class="math inline">\(\alpha\)</span>，如果<span class="math inline">\(Pr\{T&gt;T_0\}&lt;\alpha\)</span>或<span class="math inline">\(Pr\{T&lt;T_0\}&lt;\alpha\)</span>，那么可以认为检验结果在统计上显著；
+5. 若检验结果显著，进行解释。</p>
+</div>
+<div id="二总体均值差检验Stata操作" class="section level3" number="9.1.3">
+<h3>
+<span class="header-section-number">9.1.3</span> Stata操作<a class="anchor" aria-label="anchor" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8CStata%E6%93%8D%E4%BD%9C"><i class="fas fa-link"></i></a>
+</h3>
+<div id="Stata操作配对样本检验" class="section level4" number="9.1.3.1">
+<h4>
+<span class="header-section-number">9.1.3.1</span> 配对样本检验<a class="anchor" aria-label="anchor" href="#Stata%E6%93%8D%E4%BD%9C%E9%85%8D%E5%AF%B9%E6%A0%B7%E6%9C%AC%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h4>
+<p>用Stata进行配对样本检验，需要进行的工作有：1.数据清理；2.前提条件检验；3.检验与结果分析。</p>
+<p>数据清洗。我们知道，前测与后测为定量变量。分清这一点后，我们就可以对做数据清洗操作。详细操作见第一编。</p>
+<p>前提条件检验。根据前文流程，我们可能需要做的前提条件检验有：1.大样本与否；2.若为小样本，则正态性检验。</p>
+<p>总体是大样本与否，可以用<code>tab</code>命令。操作如下（以<code>var1</code>，<code>var2</code>为定量变量）：</p>
+<div class="sourceCode" id="cb11"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb11-1"><a href="Chp09.html#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="kw">tab</span> var1</span>
+<span id="cb11-2"><a href="Chp09.html#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="kw">tab</span> var2</span></code></pre></div>
+<p>在<code>tab</code>中，关注格值。</p>
+<p>正态性检验，可以用<code>swilk</code>命令（当分组容量在4到2000之间时，这一检验较为灵敏）或<code>sum</code>命令（当然也可以用<code>hist</code>命令绘图，直观感受）。我们已经知道，配对样本检验实则为单样本检验，故需先生成变量<code>d</code>。操作如下：</p>
+<div class="sourceCode" id="cb12"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb12-1"><a href="Chp09.html#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="kw">gen</span> <span class="kw">d</span> = var1 – var2</span>
+<span id="cb12-2"><a href="Chp09.html#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="kw">swilk</span> <span class="kw">d</span></span>
+<span id="cb12-3"><a href="Chp09.html#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="kw">sum</span> <span class="kw">d</span>, <span class="kw">detail</span></span></code></pre></div>
+<p>在<code>swilk</code>中，关注结果中的Prob&gt;z一栏，当该栏的值＞0.05时，可以认为满足正态性。在<code>sum</code>中，关注Skewness（偏度）和Kurtosis（峰度）。正态分布的偏度为0，峰度为3。如果偏度与峰度偏离正态分布的偏度与峰度不是很明显时，可以认为满足正态性。</p>
+<p>配对样本检验的命令为<code>ttest</code>。<code>ttest</code>默认以配对样本的方式做检验。操作如下（二选一即可）：</p>
+<div class="sourceCode" id="cb13"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb13-1"><a href="Chp09.html#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ttest</span> var1 == var2</span>
+<span id="cb13-2"><a href="Chp09.html#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ttest</span> <span class="kw">d</span> == 0</span></code></pre></div>
+</div>
+<div id="Stata操作独立样本均值差检验" class="section level4" number="9.1.3.2">
+<h4>
+<span class="header-section-number">9.1.3.2</span> 独立样本均值差检验<a class="anchor" aria-label="anchor" href="#Stata%E6%93%8D%E4%BD%9C%E7%8B%AC%E7%AB%8B%E6%A0%B7%E6%9C%AC%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8C"><i class="fas fa-link"></i></a>
+</h4>
+<p>用Stata进行独立样本均值差检验，需要进行的工作有：1.数据清理；2.前提条件检验；3.方差分析与结果分析。</p>
+<p>数据清洗。我们知道，二总体均为定量变量。分清这一点后，我们就可以对其做数据清洗操作。详细操作见第一编。</p>
+<p>前提条件检验。根据前文流程，我们可能需要做的前提条件检验有：1.大样本与否；2.若为小样本，则正态性检验；3.方差齐性检验。</p>
+<p>总体是大样本与否，可以用<code>tab</code>命令。操作如下（以<code>var1</code>，<code>var2</code>为定量变量）：</p>
+<div class="sourceCode" id="cb14"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb14-1"><a href="Chp09.html#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="kw">tab</span> var1</span>
+<span id="cb14-2"><a href="Chp09.html#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="kw">tab</span> var2</span></code></pre></div>
+<p>在<code>tab</code>中，关注格值。</p>
+<p>正态性检验。可以用<code>swilk</code>命令（当分组容量在4到2000之间时，这一检验较为灵敏）或<code>sum</code>命令（当然也可以用<code>hist</code>命令绘图，直观感受）。操作如下：</p>
+<div class="sourceCode" id="cb15"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb15-1"><a href="Chp09.html#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="kw">swilk</span> var1</span>
+<span id="cb15-2"><a href="Chp09.html#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="kw">swilk</span> var2 </span>
+<span id="cb15-3"><a href="Chp09.html#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="kw">sum</span> var1, <span class="kw">detail</span></span>
+<span id="cb15-4"><a href="Chp09.html#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="kw">sum</span> var2, <span class="kw">detail</span></span></code></pre></div>
+<p>在<code>swilk</code>中，关注结果中的Prob&gt;z一栏，当该栏的值＞0.05时，可以认为满足正态性。在<code>sum</code>中，关注Skewness（偏度）和Kurtosis（峰度）。正态分布的偏度为0，峰度为3。如果偏度与峰度偏离正态分布的偏度与峰度不是很明显时，可以认为满足正态性。</p>
+<p>方差齐性检验。可用<code>sdtest</code>命令或<code>robvar</code>命令。<code>sdtest</code>命令操作如下：</p>
+<div class="sourceCode" id="cb16"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb16-1"><a href="Chp09.html#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="kw">sdtest</span> var1 == var2</span></code></pre></div>
+<p>在<code>sdtest</code>中，关注最后三行的p值，若有小于0.05的，那么可以认为方差不等。
+<code>robvar</code>命令可能有两种情况。若数据本身已经是长数据了，记分类变量为<code>var3</code>，定量变量为<code>var0</code>，则操作如下：</p>
+<div class="sourceCode" id="cb17"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb17-1"><a href="Chp09.html#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="kw">robvar</span> var0, <span class="kw">by</span>(var3)</span></code></pre></div>
+<p>若数据本身是宽数据，需要先将宽数据转为长数据。记两个定量变量分别为<code>var1</code>和<code>var2</code>，则转化操作如下：</p>
+<div class="sourceCode" id="cb18"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb18-1"><a href="Chp09.html#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="kw">reshape</span> <span class="kw">long</span> <span class="kw">var</span>, i(id)</span>
+<span id="cb18-2"><a href="Chp09.html#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="co">//id需要填入用以识别的变量，reshape long后接变量名。例如要将income1 income2 income3转为长数据，那么即填入reshape long income, i(id)</span></span>
+<span id="cb18-3"><a href="Chp09.html#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="co">//会自动生成一列名为_j的变量，取值即为共用名的后缀。例如，income1对应的_j取值即为1，income2对应的_j取值即为2，income3对应的_j取值即为3。</span></span>
+<span id="cb18-4"><a href="Chp09.html#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co">//变量原本的取值，将会被保存在新变量income中。而原变量income1，income2，income3会删除。其他变量不受影响。</span></span></code></pre></div>
+<p>转化后，<code>robvar</code>的操作如下：</p>
+<div class="sourceCode" id="cb19"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb19-1"><a href="Chp09.html#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="kw">robvar</span> <span class="kw">var</span>, <span class="kw">by</span>(_j)</span></code></pre></div>
+<p>在<code>robvar</code>中，关注返回的三个Pr &gt;F。当三者都＜0.05，则认为方差不齐。反之，可以认为方差齐性。</p>
+<p>独立样本均值差检验。使用<code>ttest</code>命令。对宽数据：当方差齐性时，加<code>unpaired</code>选项；当方差不齐时，同时加<code>unpaired</code>选项和<code>unequal</code>选项。对长数据：当方差齐性时，加<code>by</code>选项；当方差不齐时，同时加<code>by</code>选项和<code>unequal</code>选项。操作如下：</p>
+<div class="sourceCode" id="cb20"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb20-1"><a href="Chp09.html#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">ttest</span> var1 == var2, unpaired <span class="co">// 若方差齐性</span></span>
+<span id="cb20-2"><a href="Chp09.html#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="kw">ttest</span> var1 == var2, unequal <span class="co">// 若方差不齐</span></span></code></pre></div>
+</div>
+</div>
+<div id="二总体均值差检验Stata输出结果解释" class="section level3" number="9.1.4">
+<h3>
+<span class="header-section-number">9.1.4</span> Stata输出结果解释<a class="anchor" aria-label="anchor" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8CStata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><i class="fas fa-link"></i></a>
+</h3>
+<div id="Stata输出结果解释配对样本" class="section level4" number="9.1.4.1">
+<h4>
+<span class="header-section-number">9.1.4.1</span> 配对样本<a class="anchor" aria-label="anchor" href="#Stata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A%E9%85%8D%E5%AF%B9%E6%A0%B7%E6%9C%AC"><i class="fas fa-link"></i></a>
+</h4>
+<div class="inline-figure"><img src="images/9-1.png" width="60%" style="display: block; margin: auto;"></div>
+<p>关注最后一行。若三个<span class="math inline">\(p\)</span>值全都＞0.05（或给定的显著性水平<span class="math inline">\(\alpha\)</span>），则原假设成立。反之，若有＜0.05（或给定的显著性水平<span class="math inline">\(\alpha\)</span>），则选择<span class="math inline">\(p\)</span>值最小的作为结论。</p>
+</div>
+<div id="Stata输出结果解释独立样本" class="section level4" number="9.1.4.2">
+<h4>
+<span class="header-section-number">9.1.4.2</span> 独立样本<a class="anchor" aria-label="anchor" href="#Stata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A%E7%8B%AC%E7%AB%8B%E6%A0%B7%E6%9C%AC"><i class="fas fa-link"></i></a>
+</h4>
+<p>若为方差齐性：</p>
+<div class="inline-figure"><img src="images/9-2.png" width="60%" style="display: block; margin: auto;"></div>
+<p>关注最后一行。若三个<span class="math inline">\(p\)</span>值全都＞0.05（或给定的显著性水平<span class="math inline">\(\alpha\)</span>），则原假设成立。反之，若有＜0.05（或给定的显著性水平<span class="math inline">\(\alpha\)</span>），则选择<span class="math inline">\(p\)</span>值最小的作为结论。</p>
+<div class="inline-figure"><img src="images/9-3.png" width="60%" style="display: block; margin: auto;"></div>
+<p>关注最后一行。若三个<span class="math inline">\(p\)</span>值全都＞0.05（或给定的显著性水平<span class="math inline">\(\alpha\)</span>），则原假设成立。反之，若有＜0.05（或给定的显著性水平<span class="math inline">\(\alpha\)</span>），则选择<span class="math inline">\(p\)</span>值最小的作为结论。</p>
+</div>
+</div>
+</div>
+<div id="方差分析" class="section level2" number="9.2">
+<h2>
+<span class="header-section-number">9.2</span> 方差分析<a class="anchor" aria-label="anchor" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90"><i class="fas fa-link"></i></a>
+</h2>
+<div id="方差分析基本概念" class="section level3" number="9.2.1">
+<h3>
+<span class="header-section-number">9.2.1</span> 基本概念<a class="anchor" aria-label="anchor" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><i class="fas fa-link"></i></a>
+</h3>
+<p>一定要记住的是，方差分析分析的是均值。之所以叫方差分析，是因为分析借用了方差。之所以用方差分析而不是多次<span class="math inline">\(t\)</span>检验，是因为，多次<span class="math inline">\(t\)</span>检验会导致犯错的概率上升：假定每一次<span class="math inline">\(t\)</span>检验的显著性水平为<span class="math inline">\(\alpha\)</span>。已知定类变量共有<span class="math inline">\(m\)</span>个分类，那么一共要做<span class="math inline">\(m-1\)</span>次<span class="math inline">\(t\)</span>检验。由此，最终的结果不犯错的可能性为<span class="math inline">\((1-\alpha)^{m-1}\)</span>。取<span class="math inline">\(\alpha=0.05\)</span>，<span class="math inline">\(m=5\)</span>，则结果不犯错的可能性为0.8145。</p>
+<p>方差分析的基本思路是：在分组的情况下，方差可看作由两部分构成，一部分是组内差异，一部分是组间差异。如果组间差异比组内差异多得多，那么可以认为，各分组之间均值存在差异。</p>
+<div id="基本概念一元方差分析" class="section level4" number="9.2.1.1">
+<h4>
+<span class="header-section-number">9.2.1.1</span> 一元方差分析<a class="anchor" aria-label="anchor" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E4%B8%80%E5%85%83%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90"><i class="fas fa-link"></i></a>
+</h4>
+<p>首先讨论一元方差分析。假定分类变量<span class="math inline">\(Y\)</span>有<span class="math inline">\(m\)</span>个取值，由<span class="math inline">\(Y\)</span>分组的连续变量<span class="math inline">\(X\)</span>的各组均值分别为<span class="math inline">\(\mu_1,\mu_2,…,\mu_n\)</span>。共有<span class="math inline">\(n\)</span>个个体。</p>
+<p>一元方差分析的假设：</p>
+<p><span class="math display">\[H_0: \mu_1=\mu_2=...=\mu_n  \leftrightarrow H_1:Not\ H_0\]</span></p>
+<p>一元方差分析的样本统计量有：组间偏差平方和<span class="math inline">\(SSB\)</span>（也作<span class="math inline">\(BSS\)</span>）、组内偏差平方和<span class="math inline">\(SSW\)</span>（也作<span class="math inline">\(RSS\)</span>，<span class="math inline">\(SSE\)</span>）、总偏差平方和<span class="math inline">\(SST\)</span>（即样本的修正方差，也作<span class="math inline">\(TSS\)</span>）及三者的自由度与均方<a class="footnote-ref" tabindex="0" data-toggle="popover" data-content="&lt;p&gt;B指between，即组间；W指within，E指error，R指residual。组间差异，同时也可以理解为随机误差，或是剩余差异（未被模型解释的）；T指total。&lt;/p&gt;"><sup>1</sup></a>，检验统计量<span class="math inline">\(F\)</span>，相关比例<span class="math inline">\(\eta^2\)</span>（即方差分析的效应量，也作<span class="math inline">\(eta^2\)</span>，<span class="math inline">\(R^2\)</span>）。下面给出各统计量的计算方法：</p>
+<p><span class="math display">\[SSB=\sum_{i=1}^m\sum_{j=1}^{n_i}(\overline y_i-\overline y)^2 =\sum_{i=1}^mn_i(\overline y_i-\overline y)^2, SSW=\sum_{i=1}^m\sum_{j=1}^{n_i}(y_{ij}-\overline y_i)^2\]</span>
+<span class="math display">\[SST=SSB+SSW=\sum_{i=1}^m\sum_{j=1}^{n_i}(y_{ij}-\overline y)^2\]</span></p>
+<p><span class="math display">\[MSB=\frac{SSB}{m-1},MSW=\frac{SSW}{n-m},MST=\frac{SST}{n-1}\]</span></p>
+<p><span class="math display">\[F=\frac{MSB}{MSW}\sim F(m-1;n-m),\eta^2=\frac{SSB}{SST}\]</span></p>
+<p>如果<span class="math inline">\(Pr\{F&gt;F_0\}&lt;\alpha\)</span>，那么可以认为组间均值差在统计上显著。<span class="math inline">\(\eta^2\)</span>则报告了分组变量的解释力。</p>
+</div>
+<div id="基本概念二元方差分析" class="section level4" number="9.2.1.2">
+<h4>
+<span class="header-section-number">9.2.1.2</span> 二元方差分析<a class="anchor" aria-label="anchor" href="#%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5%E4%BA%8C%E5%85%83%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90"><i class="fas fa-link"></i></a>
+</h4>
+<p>其次讨论二元方差分析。二元方差分析相当于三次一元方差分析。解释变量依次为：分类变量<span class="math inline">\(A\)</span>，分类变量<span class="math inline">\(B\)</span>，<span class="math inline">\(A\)</span>和<span class="math inline">\(B\)</span>的交互效应<span class="math inline">\(I\)</span>。三次一元方差分析操作同一般的一元方差分析，除了交互作用的自由度<span class="math inline">\(\nu_I=\nu_A\nu_B=(m_A-1)(m_B-1)\)</span>。在使用<code>anova</code>命令时，Stata会以正确的自由度来计算。</p>
+</div>
+</div>
+<div id="方差分析流程" class="section level3" number="9.2.2">
+<h3>
+<span class="header-section-number">9.2.2</span> 流程<a class="anchor" aria-label="anchor" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E6%B5%81%E7%A8%8B"><i class="fas fa-link"></i></a>
+</h3>
+<p>方差分析的流程为：
+1. 选择解释变量与被解释变量；
+2. 检验数据是否满足方差分析的前提条件，如果检验结果为不满足，则需要处理数据或选择其他检验方法；
+3. 建立原假设与备择假设；
+4. 代入数据，计算统计量<span class="math inline">\(F\)</span>，并比较统计量<span class="math inline">\(Pr\{F&gt;F_0\}\)</span>与给定的显著性水平<span class="math inline">\(\alpha\)</span>，如果<span class="math inline">\(Pr\{F&gt;F_0\}&lt;\alpha\)</span>，那么可以认为检验结果在统计上显著；
+5. 若检验结果显著，计算相关比例<span class="math inline">\(\eta^2\)</span>；
+6. 若检验结果显著，进行解释。</p>
+<p>其中，检验数据是否满足前提条件，可分为以下流程：</p>
+<p>各分组样本是否皆为大样本（一般以≥30为标准）？
+1. 是。各分组容量是否相等？
+1.1. 是。满足前提假设。
+1.2. 否。各分组方差是否齐性？
+1.2.1 是。满足前提假设。
+1.2.2 否。不满足前提假设。需要非线性转换或是选用非参数方法检验。
+2. 否。各分组是否皆满足正态分布？
+2.1. 是。各分组方差是否齐性？
+2.1.1 是。满足前提假设。
+2.1.2 否。不满足前提假设。需要非线性转换或是选用非参数方法检验。
+2.2. 否。不满足前提假设。需要非线性转换或是选用非参数方法检验。</p>
+</div>
+<div id="方差分析Stata操作" class="section level3" number="9.2.3">
+<h3>
+<span class="header-section-number">9.2.3</span> Stata操作<a class="anchor" aria-label="anchor" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90Stata%E6%93%8D%E4%BD%9C"><i class="fas fa-link"></i></a>
+</h3>
+<p>用Stata进行方差分析，需要进行的工作有：1.数据清理；2.前提条件检验；3.方差分析与结果分析。</p>
+<p>数据清洗。我们知道，方差分析的因变量（被解释变量）为定量变量，而其自变量（解释变量）为类别变量。分清这一点后，我们就可以分别对其做数据清洗操作。详细操作见第一编。</p>
+<p>前提条件检验。根据前文流程，我们可能需要做的前提条件检验有：1.分组容量齐性检验；2.分组正态性检验；3.分组方差齐性检验。</p>
+<p>分组容量齐性检验，可以用<code>tab</code>命令或<code>sum</code>命令。操作如下（以收入<code>inc</code>为被解释变量，以性别<code>gender</code>为解释变量；以下三句任一句皆可）：</p>
+<div class="sourceCode" id="cb21"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb21-1"><a href="Chp09.html#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="kw">tab</span> gender <span class="co">//限制条件if根据实际情况增加或是不增加</span></span>
+<span id="cb21-2"><a href="Chp09.html#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="kw">by</span> gender, <span class="kw">sort</span>: <span class="kw">sum</span> inc</span>
+<span id="cb21-3"><a href="Chp09.html#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="kw">by</span> gender, <span class="kw">sort</span>: <span class="kw">sum</span> inc, <span class="kw">d</span> <span class="co">//d即detail</span></span></code></pre></div>
+<p>在<code>tab</code>中，关注格值；在<code>sum</code>中，关注各分组结果中的Obs一栏。
+分组正态性检验，可以用<code>swilk</code>命令（当分组容量在4到2000之间时，这一检验较为灵敏）或<code>sum</code>命令（当然也可以用<code>hist</code>命令绘图，直观感受）。操作如下：</p>
+<div class="sourceCode" id="cb22"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb22-1"><a href="Chp09.html#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="kw">by</span> gender, <span class="kw">sort</span>: <span class="kw">swilk</span> inc</span>
+<span id="cb22-2"><a href="Chp09.html#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="kw">by</span> gender, <span class="kw">sort</span>: <span class="kw">sum</span> inc, <span class="kw">d</span></span></code></pre></div>
+<p>在<code>swilk</code>中，关注各分组结果中的Prob&gt;z一栏，当该栏的值＞0.05时，可以认为该分组满足正态性。在<code>sum</code>中，关注Skewness（偏度）和Kurtosis（峰度）。正态分布的偏度为0，峰度为3。如果各分组的偏度与峰度偏离正态分布的偏度与峰度不是很明显时，可以认为各分组满足正态性。</p>
+<p>方差齐性检验，可以用<code>sdtest</code>命令或<code>robvar</code>命令。一般而言，我们选用<code>robvar</code>。这是因为，<code>robvar</code>不要求正态性，并且可以对做多分组做方差齐性检验。操作如下：</p>
+<div class="sourceCode" id="cb23"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb23-1"><a href="Chp09.html#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="kw">robvar</span> inc, <span class="kw">by</span>(gender)</span></code></pre></div>
+<p>在<code>robvar</code>中，关注返回的三个Pr&gt;F。当三者都＜0.05，则认为方差不齐。反之，可以认为方差齐性。</p>
+<p>分组方差分析的命令有<code>oneway</code>和<code>anova</code>两种。<code>oneway</code>仅支持一元方差分析，<code>anova</code>支持多元方差分析。在<code>anova</code>中，交互作用以<code>x#y</code>表示，而<code>x##y</code>表示<code>x</code>，<code>y</code>，以及<code>x#y</code>。操作如下（加入政治面貌变量<code>party</code>）：</p>
+<div class="sourceCode" id="cb24"><pre class="sourceCode stata"><code class="sourceCode stata"><span id="cb24-1"><a href="Chp09.html#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="kw">oneway</span> inc gender <span class="co">//这是一元的</span></span>
+<span id="cb24-2"><a href="Chp09.html#cb24-2" aria-hidden="true" tabindex="-1"></a>anova inc gender##party <span class="co">//这是二元的，包含了交互作用</span></span></code></pre></div>
+</div>
+<div id="方差分析Stata输出结果解释" class="section level3" number="9.2.4">
+<h3>
+<span class="header-section-number">9.2.4</span> Stata输出结果解释<a class="anchor" aria-label="anchor" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90Stata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><i class="fas fa-link"></i></a>
+</h3>
+<div id="oneway结果解释" class="section level4" number="9.2.4.1">
+<h4>
+<span class="header-section-number">9.2.4.1</span> <code>oneway</code>结果解释<a class="anchor" aria-label="anchor" href="#oneway%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><i class="fas fa-link"></i></a>
+</h4>
+<p>各格对应的统计量如下：</p>
+<div class="inline-figure"><img src="images/9-4.png" width="60%" style="display: block; margin: auto;"></div>
+<p>其中，最后一行报告了各分组的方差齐性检验结果。不过一般我们以<code>robvar</code>的结果为准。</p>
+</div>
+<div id="anova结果解释" class="section level4" number="9.2.4.2">
+<h4>
+<span class="header-section-number">9.2.4.2</span> <code>anova</code>结果解释<a class="anchor" aria-label="anchor" href="#anova%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><i class="fas fa-link"></i></a>
+</h4>
+<div class="inline-figure"><img src="images/9-5.png" width="60%" style="display: block; margin: auto;"></div>
+<p>表的上方报告了个体数（num of obs），残差的标准差（root of mse），R-square（模型的解释力），修正的R-square（Adj R-square）。</p>
+<p>Partial SS列表示各部分的偏差平方和：Model行的表示模型总共解释的，下面若干行依次表示变量/变量的交互解释的，Residual行表示未被模型解释的（也就是<span class="math inline">\(SSR\)</span>/<span class="math inline">\(SSE\)</span>/<span class="math inline">\(RSS\)</span>）。</p>
+<p>df列表示各行的<span class="math inline">\(SS\)</span>对应的自由度。</p>
+<p>MS列表示均方，即各行的<span class="math inline">\(SS/df\)</span>所得。</p>
+<p>F列表示模型与变量各行对应的检验统计量<span class="math inline">\(F\)</span>的大小。</p>
+<p>Prob&gt;F列表示各行<span class="math inline">\(F\)</span>的检验结果，若<span class="math inline">\(p\)</span>值小于给定的显著性水平，可以认为对应行的变量（或交互作用）对因变量起作用。</p>
+
+</div>
+</div>
+</div>
+</div>
+
+  <div class="chapter-nav">
+<div class="prev"><a href="Chp08.html"><span class="header-section-number">8</span> 定序变量-定序变量</a></div>
+<div class="next"><a href="Chp10.html"><span class="header-section-number">10</span> 定距变量-定距变量</a></div>
+</div></main><div class="col-md-3 col-lg-2 d-none d-md-block sidebar sidebar-chapter">
+    <nav id="toc" data-toggle="toc" aria-label="On this page"><h2>On this page</h2>
+      <ul class="nav navbar-nav">
+<li><a class="nav-link" href="#Chp09"><span class="header-section-number">9</span> 定类变量-定距变量</a></li>
+<li>
+<a class="nav-link" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8C"><span class="header-section-number">9.1</span> 二总体均值差检验</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8C%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="header-section-number">9.1.1</span> 基本概念</a></li>
+<li><a class="nav-link" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8C%E6%B5%81%E7%A8%8B"><span class="header-section-number">9.1.2</span> 流程</a></li>
+<li><a class="nav-link" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8CStata%E6%93%8D%E4%BD%9C"><span class="header-section-number">9.1.3</span> Stata操作</a></li>
+<li><a class="nav-link" href="#%E4%BA%8C%E6%80%BB%E4%BD%93%E5%9D%87%E5%80%BC%E5%B7%AE%E6%A3%80%E9%AA%8CStata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><span class="header-section-number">9.1.4</span> Stata输出结果解释</a></li>
+</ul>
+</li>
+<li>
+<a class="nav-link" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90"><span class="header-section-number">9.2</span> 方差分析</a><ul class="nav navbar-nav">
+<li><a class="nav-link" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E5%9F%BA%E6%9C%AC%E6%A6%82%E5%BF%B5"><span class="header-section-number">9.2.1</span> 基本概念</a></li>
+<li><a class="nav-link" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90%E6%B5%81%E7%A8%8B"><span class="header-section-number">9.2.2</span> 流程</a></li>
+<li><a class="nav-link" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90Stata%E6%93%8D%E4%BD%9C"><span class="header-section-number">9.2.3</span> Stata操作</a></li>
+<li><a class="nav-link" href="#%E6%96%B9%E5%B7%AE%E5%88%86%E6%9E%90Stata%E8%BE%93%E5%87%BA%E7%BB%93%E6%9E%9C%E8%A7%A3%E9%87%8A"><span class="header-section-number">9.2.4</span> Stata输出结果解释</a></li>
+</ul>
+</li>
+</ul>
+
+      <div class="book-extra">
+        <ul class="list-unstyled">
+<li><a id="book-source" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication/blob/master/09-%E5%AE%9A%E7%B1%BB%E5%8F%98%E9%87%8F-%E5%AE%9A%E8%B7%9D%E5%8F%98%E9%87%8F.Rmd">View source <i class="fab fa-github"></i></a></li>
+          <li><a id="book-edit" href="https://github.com/Hedaozi/DataAnalysisAndSoftwareApplication/edit/master/09-%E5%AE%9A%E7%B1%BB%E5%8F%98%E9%87%8F-%E5%AE%9A%E8%B7%9D%E5%8F%98%E9%87%8F.Rmd">Edit this page <i class="fab fa-github"></i></a></li>
+        </ul>
+</div>
+    </nav>
+</div>
+
+</div>
+</div> <!-- .container -->
+
+<footer class="bg-primary text-light mt-5"><div class="container"><div class="row">
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>"<strong>《数据分析与软件应用》考试资料</strong>" was written by 何凌锋. </p>
+  </div>
+
+  <div class="col-12 col-md-6 mt-3">
+    <p>This book was built by the <a class="text-light" href="https://bookdown.org">bookdown</a> R package.</p>
+  </div>
+
+</div></div>
+</footer><!-- dynamically load mathjax for compatibility with self-contained --><script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    var src = "true";
+    if (src === "" || src === "true") src = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-MML-AM_CHTML";
+    if (location.protocol !== "file:")
+      if (/^https?:/.test(src))
+        src = src.replace(/^https?:/, '');
+    script.src = src;
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+</body>
+</html>
